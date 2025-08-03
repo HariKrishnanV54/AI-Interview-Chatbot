@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Session - AI Interview Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="interview-body">
+    <div class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-sun sun-icon"></i>
+        <i class="fas fa-moon moon-icon"></i>
+        <span class="theme-toggle-text">Dark Mode</span>
+    </div>
+
+    <div class="interview-container">
+        <header class="interview-header">
+            <div class="header-left">
+                <button id="backBtn" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Setup
+                </button>
+                <div class="session-info">
+                    <h2 id="sessionTitle">Interview Session</h2>
+                    <p id="sessionDetails">Loading...</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="progress-info">
+                    <span id="questionProgress">Question 1 of 5</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="interview-main">
+            <div class="question-panel">
+                <div class="question-header">
+                    <span class="question-category" id="questionCategory">Technical</span>
+                    <span class="question-difficulty" id="questionDifficulty">Medium</span>
+                </div>
+                <div class="question-content">
+                    <h3 id="currentQuestion">Loading your first question...</h3>
+                </div>
+            </div>
+
+
+            <div class="answer-panel">
+                <div class="answer-header">
+                    <h4><i class="fas fa-edit"></i> Your Response</h4>
+                    <div class="input-controls">
+                        <button id="voiceBtn" class="voice-btn" title="Use voice input">
+                            <i class="fas fa-microphone"></i>
+                            Voice Input
+                        </button>
+                        <div class="word-count">
+                            Words: <span id="wordCount">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="voice-status hidden" id="voiceStatus">
+                    <i class="fas fa-microphone"></i>
+                    <span>Listening... Speak now</span>
+                </div>
+                
+                <textarea 
+                    id="answerInput" 
+                    placeholder="Type your answer here or use voice input above. Take your time to provide a detailed, thoughtful response..."
+                    rows="8"
+                ></textarea>
+                
+                <div class="answer-actions">
+                    <button id="submitBtn" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Answer
+                    </button>
+                    <button id="skipBtn" class="skip-btn">
+                        <i class="fas fa-forward"></i>
+                        Skip Question
+                    </button>
+                </div>
+            </div>
+        </main>
+
+
+        <div id="feedbackModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-chart-line"></i> Response Evaluation</h3>
+                    <button id="closeFeedback" class="close-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span id="scoreValue">8</span>
+                            <span class="score-max">/10</span>
+                        </div>
+                        <div class="score-label">Overall Score</div>
+                    </div>
+                    
+                    <div class="feedback-sections">
+                        <div class="feedback-section">
+                            <h4><i class="fas fa-thumbs-up"></i> Strengths</h4>
+                            <ul id="strengthsList"></ul>
+                        </div>
+                        
+                        <div class="feedback-section">
+                            <h4><i class="fas fa-lightbulb"></i> Areas for Improvement</h4>
+                            <ul id="improvementsList"></ul>
+                        </div>
+                        
+                        <div class="feedback-section">
+                            <h4><i class="fas fa-comment"></i> Overall Feedback</h4>
+                            <p id="overallFeedback"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="nextQuestionBtn" class="next-btn">
+                        <i class="fas fa-arrow-right"></i>
+                        Next Question
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="completionModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-trophy"></i> Interview Complete!</h3>
+                </div>
+                <div class="modal-body">
+                    <div class="completion-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="avgScore">8.2</span>
+                            <span class="stat-label">Average Score</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="questionsAnswered">5/5</span>
+                            <span class="stat-label">Questions Answered</span>
+                        </div>
+                    </div>
+                    
+                    <div class="completion-message">
+                        <p>Great job completing your interview practice session! You've shown strong preparation and thoughtful responses.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="newSessionBtn" class="primary-btn">
+                        <i class="fas fa-redo"></i>
+                        Start New Session
+                    </button>
+                    <button id="homeBtn" class="secondary-btn">
+                        <i class="fas fa-home"></i>
+                        Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <h3 id="loadingTitle">Processing...</h3>
+                <p id="loadingMessage">Please wait while we evaluate your response</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/interview.js') }}"></script>
+</body>
+</html>

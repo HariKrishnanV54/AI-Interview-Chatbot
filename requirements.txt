@@ -1,0 +1,10 @@
+# AI Interview Assistant - Core Dependencies
+Flask==3.0.0
+groq==0.4.1
+python-dotenv==1.0.0
+
+# Production Server (Optional)
+gunicorn==21.2.0
+
+# Development Tools (Optional)
+pytest==7.4.3
