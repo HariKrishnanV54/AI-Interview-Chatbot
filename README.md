@@ -229,3 +229,9 @@ This project is licensed under the MIT License.
 ---
 
 **Built with ❤️ for interview success** | © 2025 AI Interview Assistant
+
+
+exmpale input :-
+During a high-stakes project in college, we were nearing a critical deadline when I noticed a teammate’s work contained errors that could impact the overall outcome. Instead of criticizing in front of the group, I pulled them aside and calmly explained the issue, focusing on the task rather than the person. I provided specific examples of what needed improvement and offered suggestions to fix it, even helping them with a quick review. This approach not only resolved the issue quickly but also maintained a positive team dynamic under pressure. In the end, we delivered the project successfully, and my teammate appreciated the respectful, solution-oriented feedback.
+
+
